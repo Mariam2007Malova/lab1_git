@@ -1,14 +1,19 @@
 class GameScore:
-    _instance = None
+    __instance = None
 
     def __new__(cls):
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-            cls._instance.score = 0
-        return cls._instance
+        if cls.__instance is None:
+            cls.__instance = super().__new__(cls)
+            cls.__instance.__score = 0
+        return cls.__instance
 
     def add_score(self, points):
-        self.score += points
+        if points < 0:
+            raise ValueError("Points cannot be negative")
+        self.__score += points
+
+    def get_score(self):
+        return self.__score
 
 
 a = GameScore()
@@ -18,5 +23,5 @@ a.add_score(100)
 b.add_score(50)
 
 print(a is b)
-print(a.score)
-print(b.score)
+print(a.get_score())
+print(b.get_score())
